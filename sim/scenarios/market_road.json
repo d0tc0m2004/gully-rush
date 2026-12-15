@@ -1,0 +1,25 @@
+{
+  "name": "market_road",
+  "description": "The full 400 m Market Road ride. First, the left car squeezes the gap round a stopped auto. Then a weaving scooter mid-road, and an old scooter at the kerb. A cow at the kerb turns and steps into the lane. At the bus stop the bus pulls out toward a car parked on the right and closes the gap. Every [min, max] pair is sampled per seed.",
+  "roadWidth": 7.0,
+  "length": 400,
+  "playerStart": { "x": 3.8, "z": 0, "speed": 13, "heading": 0 },
+  "vehicles": [
+    { "id": "auto1", "type": "auto", "behavior": "parked", "x": [0.9, 1.1], "z": [105, 120] },
+    { "id": "carA", "type": "car", "x": [2.05, 2.35], "z": [28, 34], "speed": [9.0, 10.5],
+      "driver": { "triggerDist": [20, 34], "tellTime": [0.45, 1.0], "latSpeed": [0.7, 1.3], "margin": [0.35, 0.95] } },
+    { "id": "carB", "type": "car", "x": [5.25, 5.55], "z": [30, 36], "speed": [9.5, 10.5] },
+
+    { "id": "scooter2", "type": "bike", "x": [3.4, 3.9], "z": [150, 165], "speed": [8.0, 9.0],
+      "driver": { "weave": [0.35, 0.6], "weavePeriod": [3, 5], "weavePhase": [0, 6.28], "margin": [0.3, 0.5] } },
+    { "id": "scooter1", "type": "bike", "x": [1.0, 1.3], "z": [175, 190], "speed": [6.5, 7.5],
+      "driver": { "weave": [0.1, 0.25], "weavePeriod": [2.5, 4], "weavePhase": [0, 6.28] } },
+
+    { "id": "cow1", "type": "cow", "behavior": "amble", "x": [0.7, 0.9], "z": [225, 240], "heading": [-0.3, 0.3],
+      "amble": { "trigger": [30, 45], "turnTo": [1.2, 1.6], "walkSpeed": [0.6, 0.9], "walkTime": [1.5, 2.8] } },
+
+    { "id": "bus1", "type": "bus", "behavior": "pullout", "x": [1.4, 1.55], "z": [310, 325], "cruise": [7.5, 9.0],
+      "pullout": { "trigger": [30, 50], "tellTime": [0.9, 1.6], "mergeX": [3.0, 3.6] } },
+    { "id": "car_parked", "type": "car", "behavior": "parked", "x": [6.0, 6.15], "z": [312, 325] }
+  ]
+}

@@ -1,0 +1,125 @@
+html:not(.highway) #run,.highway #panel,.highway header,.highway footer,.highway body.riding #touch,.highway #speed{display:none!important}
+.highway body{background:linear-gradient(130deg,#08171f,#635840);--gold:#ffbc28;--pad:clamp(18px,4vw,70px)}
+#run{position:absolute;inset:0;isolation:isolate;pointer-events:none;font:700 15px Arial,sans-serif}
+#run button,#run a{pointer-events:auto;outline-offset:4px}
+#run svg:not(#logo svg,#hwyBrand svg){width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#run button{display:flex;align-items:center;justify-content:center;gap:10px;padding:0 14px;min-width:46px;height:46px;border-radius:9px;border:1px solid #fff5;background:#091621cf;color:white;font:700 14px Arial;cursor:pointer;transition:background .15s,transform .15s}
+#run button:enabled:hover,#run button.down{background:#324557;transform:translateY(-2px)}
+#run button:active{transform:scale(.97)}
+#run button:disabled{cursor:progress;opacity:.68}
+#shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#04101bf7 0%,#061523b0 30%,transparent 64%),linear-gradient(0deg,#04101beb,transparent 23%)}
+#hwyBrand,#options{position:absolute;top:clamp(16px,4vh,44px);display:flex;align-items:center}
+#options{right:var(--pad);gap:9px}
+#options button:not(#cameraMode){padding:0}
+#hwyBrand{left:var(--pad);gap:12px;text-shadow:0 2px 5px #04111a99;color:var(--gold)}
+#hwyBrand svg{filter:drop-shadow(0 2px 2px #1115)}
+#section{font-size:11px;letter-spacing:.17em}
+#distance{display:block;color:white;font:800 19px/1.25 system-ui;letter-spacing:-.04em}
+#runMenu{position:absolute;top:49%;left:calc(var(--pad) * 1.4);transform:translateY(-48%);width:min(39vw,67vh);min-width:315px}
+#logo{width:100%;filter:drop-shadow(0 6px 0 #050a11a6)}
+#logo svg{display:block;width:100%;height:auto;overflow:visible}
+#bestRun{margin:clamp(12px,3vh,31px) 0;display:flex;align-items:center;gap:10px;color:var(--gold);letter-spacing:.16em;font-size:12px}
+#recordRun{color:white;font:italic 900 21px Arial;letter-spacing:0}
+#rideActions{display:flex;gap:10px;align-items:center}
+#run #rideOut,#run #shuffle{height:clamp(50px,8vh,72px);border-radius:8px}
+#run #rideOut{flex:1;max-width:300px;gap:24px;justify-content:space-between;background:var(--gold);border:0;box-shadow:0 4px 0 #b77014;color:#10181b;font:italic 1000 clamp(17px,2vw,24px) system-ui;text-transform:uppercase;letter-spacing:-.055em;padding:0 8%}
+#run #rideOut:hover{background:#ffd45e}
+#run #rideOut svg{stroke-width:3.6}
+#run #shuffle{width:clamp(50px,8vh,72px);margin-top:4px}
+#townLink{display:inline-block;margin-top:clamp(14px,3.3vh,36px);color:#f1f3f3;font-size:14px;text-decoration:none}
+#townLink span{color:var(--gold);margin-left:5px}
+#townLink:hover{color:var(--gold)}
+#bindings{position:absolute;bottom:4.3%;left:var(--pad);right:var(--pad);display:flex;gap:clamp(16px,2.2vw,42px);font-size:13px;color:#fffc;align-items:center;text-shadow:0 1px 4px #020915}
+#bindings span{display:flex;align-items:center;white-space:nowrap}
+kbd{color:white;display:inline-block;min-width:25px;padding:5px 7px;background:#112030a8;border:1px solid #fffb;border-bottom-width:2px;border-radius:5px;margin-right:6px;text-align:center;font:bold 12px Arial}
+#runResult h1{font:italic 1000 clamp(48px,6vw,108px)/.93 system-ui;letter-spacing:-.075em;color:white;margin:16px 0 22px;white-space:nowrap}
+#reason{color:var(--gold);font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+#figures{display:flex;gap:clamp(18px,2vw,40px);font-size:11px;color:#e8ecf1;text-transform:uppercase;white-space:nowrap}
+#figures strong{display:block;color:white;font:900 italic clamp(18px,2vw,32px) system-ui;letter-spacing:-.05em;text-transform:none}
+#figures div:first-child strong{color:var(--gold)}
+#runHud{font-variant-numeric:tabular-nums;text-shadow:0 2px 5px #010914aa}
+#points{position:absolute;top:3%;left:50%;transform:translateX(-50%);text-align:center;font:italic 1000 clamp(28px,3.4vw,62px)/1 system-ui;letter-spacing:-.05em}
+#combo{font:italic 900 17px system-ui;color:var(--gold);letter-spacing:.02em}
+#moment{position:absolute;top:23%;width:100%;color:var(--gold);font:italic 950 clamp(17px,2vw,32px) system-ui;text-transform:uppercase;text-align:center;filter:drop-shadow(0 2px 3px #061a24)}
+#moment:not(:empty){animation:pass .24s ease-out}
+@keyframes pass{from{transform:scale(.8) translateY(10px);opacity:.1}}
+#run #ahead{position:absolute;inset:calc(5vh + 50px) auto auto calc(var(--pad) - 22px);width:140px;height:155px;filter:drop-shadow(0 2px 3px #06131e99)}
+#advisory{position:absolute;left:var(--pad);top:calc(5vh + 212px);font-size:13px;padding:6px 9px;background:#071626cd;border-left:3px solid var(--gold)}
+#advisory:empty{display:none}
+#advisory.merge{background:var(--gold);border-color:#fff;color:#14202c;text-shadow:none}
+#velocity{position:absolute;bottom:4%;right:var(--pad);font:italic bold 16px Arial}
+#velocity strong{font:italic 1000 clamp(42px,6vw,92px)/1 system-ui;letter-spacing:-.08em;margin-right:6px}
+#impact{position:absolute;inset:0;animation:impact .45s ease-out forwards;background:radial-gradient(ellipse,#ff692830 15%,#e12b08ce)}
+@keyframes impact{to{opacity:0}}
+#mobile{display:none}
+body.riding #shade{background:linear-gradient(#030b17b3,transparent 19%,transparent 83%,#030b1745)}
+body.riding #bindings,body.riding #runMenu{display:none}
+body.riding #run #hwyBrand,body.riding #options{top:3vh}
+body.riding #run{--pad:clamp(16px,2.4vw,54px)}
+@media(max-width:880px){#bindings{gap:14px;font-size:11px}#bindings span:nth-last-child(-n+2){display:none}}
+@media(pointer:coarse),(max-width:700px){
+ #run #bindings{display:none}
+ #run #mobile{display:flex;justify-content:space-between;position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:2.5%;right:2.5%}
+ #mobile div{display:flex;gap:4px}
+ #run #mobile button{height:clamp(48px,11vh,78px);width:14vw;max-width:88px;padding:0;min-width:0;font-size:13px}
+ #run #mobile [data-move=w]{background:var(--gold);color:#071626;flex-direction:column;gap:2px}
+ #run #mobile [data-move=w]::after{content:'↑ Full';font-size:10px}
+ #run #mobile [data-move=w].fullGas{background:#ff782c}
+ #run #mobile button.down{box-shadow:inset 0 0 0 3px white}
+ #velocity{bottom:max(16%,90px)}
+}
+@media(max-width:700px){
+ #cameraMode span{display:none}
+ #options{gap:5px;right:12px}
+ #options button{min-width:37px;height:37px;padding:0}
+ #hwyBrand{gap:7px;left:12px}
+ #hwyBrand svg{width:30px}
+ #section{font-size:9px;letter-spacing:.06em}
+ #distance{font-size:14px}
+ #runMenu{width:min(70vw,344px);min-width:260px;left:7vw;top:46%}
+ #shade{background:linear-gradient(90deg,#04101be6 0%,#04101b22 99%),linear-gradient(0deg,#04101baf,transparent)}
+ #run #ahead{width:97px;height:107px;top:68px}
+ #advisory{top:175px;font-size:11px;left:9px}
+ #points{top:78px}
+ #runResult h1{font-size:46px}
+ #moment{top:28%}
+}
+@media(max-height:550px){
+ #runMenu{width:47vh;min-width:226px;top:54%}
+ #bindings,#bestRun,#townLink{margin-top:9px;margin-bottom:7px}
+ #bindings{display:none}
+ #run #rideOut,#run #shuffle{height:40px;font-size:15px}
+ #hwyBrand,#options{top:9px}
+ #hwyBrand svg{width:26px}
+ #distance{font-size:13px}
+ #runResult h1{font-size:42px;margin:7px 0 14px}
+ #run #ahead{width:85px;height:95px;top:53px}
+ #advisory{top:148px;font-size:10px}
+ #points{top:4%}
+ #moment{top:22%}
+ #velocity{bottom:22%}
+}
+
+/* Ride with friends */
+#crew{margin-top:clamp(12px,2.6vh,28px);padding:14px 16px;background:#081521c9;border:1px solid #ffffff2e;border-left:3px solid var(--gold);border-radius:10px;max-width:430px;pointer-events:auto;backdrop-filter:blur(6px)}
+#crewHead{color:var(--gold);font-size:11px;letter-spacing:.18em;margin-bottom:9px}
+#myCode{display:flex;align-items:center;gap:10px;font-size:13px;color:#e8eef3}
+#roadCode{font:italic 1000 26px system-ui;letter-spacing:.08em;color:white}
+#run #copyCode,#run #leaveRoad{height:32px;min-width:0;padding:0 12px;font-size:12px}
+#joinForm{display:flex;gap:8px;margin-top:10px}
+#joinForm[hidden],#myCode[hidden]{display:none}
+#joinForm input{min-width:0;height:38px;border-radius:8px;border:1px solid #fff5;background:#0c1d2bd9;color:white;padding:0 11px;font:700 14px Arial}
+#joinCode{width:8.2em;text-transform:uppercase;letter-spacing:.14em;font-weight:900!important}
+#riderName{flex:1}
+#joinForm input:focus{outline:2px solid var(--gold);outline-offset:0}
+#run #joinForm button{height:38px;background:var(--gold);color:#10181b;border:0;font-weight:900}
+#crewStatus{font-size:12.5px;color:#dfe7ee;margin-top:8px;min-height:1em;font-weight:500}
+#crewStatus:empty{display:none}
+#run #leaveRoad{margin-top:9px}
+#roster{position:absolute;right:var(--pad);top:calc(4vh + 60px);display:flex;flex-direction:column;gap:6px;min-width:190px;font-size:13px;text-shadow:0 1px 4px #020915}
+#roster[hidden]{display:none}
+#roster div{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#071626b5;border-radius:7px}
+#roster i{width:11px;height:11px;border-radius:50%;border:2px solid #fff;flex:none}
+#roster span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+#roster b{color:var(--gold);font-size:12px;white-space:nowrap}
+@media(max-height:760px){#crew{padding:10px 12px}#roadCode{font-size:21px}#logo{transform:scale(.85);transform-origin:left}}

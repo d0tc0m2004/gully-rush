@@ -1,0 +1,15 @@
+{
+  "name": "bus_stop_auto",
+  "description": "Two cars ahead with a bike-wide gap between them. An auto is stopped at the kerb ahead. The left car drifts right to clear it and squeezes the gap. Watch its wheels and its drift. Every [min, max] pair is sampled per seed.",
+  "roadWidth": 7.0,
+  "length": 400,
+  "playerStart": { "x": 3.8, "z": 0, "speed": 13, "heading": 0 },
+  "vehicles": [
+    { "id": "auto1",    "type": "auto",  "behavior": "parked", "x": [0.9, 1.1], "z": [105, 120] },
+    { "id": "carA",     "type": "car",   "x": [2.05, 2.35], "z": [28, 34], "speed": [9.0, 10.5],
+      "driver": { "triggerDist": [20, 34], "tellTime": [0.45, 1.0], "latSpeed": [0.7, 1.3], "margin": [0.35, 0.95] } },
+    { "id": "carB",     "type": "car",   "x": [5.25, 5.55], "z": [30, 36], "speed": [9.5, 10.5] },
+    { "id": "scooter1", "type": "bike",  "x": [1.0, 1.4], "z": [170, 185], "speed": [7.0, 8.0] },
+    { "id": "truck1",   "type": "truck", "x": [5.3, 5.5], "z": [260, 280], "speed": [6.5, 7.5] }
+  ]
+}

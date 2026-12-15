@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Gully Rush</title>
+<script>{
+  const p=new URLSearchParams(location.search)
+  if(!p.has('s')&&p.get('view')!=='2d')document.documentElement.classList.add(p.get('mode')==='town'?'town':'highway')
+}</script>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none}
+body{margin:0;background:#17212b;color:white;font:700 15px system-ui;overflow:hidden}
+html,body{width:100%;height:100%;height:100dvh;position:relative}
+canvas{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+header,footer,#touch{position:absolute;left:3%;right:3%;display:flex;align-items:center;gap:10px}
+header{top:4%;text-shadow:0 2px 5px #182637}
+footer{bottom:4%;justify-content:center;font-size:13px;text-shadow:0 1px 5px black}
+body.riding footer{display:none}
+button{background:#101e2deb;border:1px solid #ffffff55;color:white;padding:12px 16px;border-radius:8px;cursor:pointer;font:inherit}
+button:hover,button:active,.down{background:#365569}
+#panel{position:absolute;inset:0;background:linear-gradient(95deg,#081321f5,#081321ae 28%,transparent 64%);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:6%;pointer-events:none}
+#panel button{pointer-events:auto}
+#route{pointer-events:auto;color:white;text-decoration:none;font-size:14px;padding:10px 0;margin-top:8px;text-shadow:0 1px 5px #000}
+#route a{display:inline-block;color:inherit;text-decoration:none;margin-right:18px;padding:6px 0}
+#route a:hover{color:#ffcb49}
+h1{font:italic 1000 clamp(60px,8vw,135px)/.86 'Arial Black',system-ui;letter-spacing:-.075em;margin:18px 0;text-transform:uppercase;transform:skew(-5deg)}
+b,small{color:#ffcb49}
+small{letter-spacing:.16em;font-size:12px}
+p{max-width:min(360px,42vw);font-weight:500;line-height:1.5;margin:4px 0 22px;text-shadow:0 1px 4px #000}
+#go{background:#ffcb49;color:#182333;padding:15px 26px;border:none;font-size:18px}
+#go:hover{background:#ffdb85}
+#stats{margin-right:auto;background:#111f2ceb;padding:10px 15px;border-radius:7px;position:relative;overflow:hidden;font-variant-numeric:tabular-nums}
+#stats::after{content:"";position:absolute;bottom:0;left:0;height:3px;background:#ffcb49;width:var(--distance,0%)}
+body:not(.riding) #stats{visibility:hidden}
+#toast{position:absolute;text-align:center;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;top:17%;font:900 italic 21px system-ui;text-shadow:1px 2px 4px #162132;color:#ffdf60;pointer-events:none}
+#toast:not(:empty){background:linear-gradient(100deg,transparent,#07182ae6 13% 87%,transparent);padding:6px 32px;animation:pop .2s ease-out}
+@keyframes pop{from{opacity:0;top:19%}}
+#result{display:flex;gap:20px;border-block:1px solid #ffffff4f;padding:12px 0;margin:0 0 19px}
+#result span{display:grid;gap:3px;font:800 10px system-ui;letter-spacing:.09em;color:#dae2ed}
+#result strong{color:white;font:italic 900 21px system-ui;letter-spacing:-.03em}
+#result span:first-child strong{color:#ffcf53}
+#record{font-size:13px;color:#ffdb83;margin-top:14px}
+#record:empty{display:none}
+#go:disabled{opacity:.7;cursor:wait}
+#actions{display:flex;align-items:center;gap:9px}
+small::before{content:"";display:inline-block;width:26px;height:10px;background:repeating-linear-gradient(115deg,#ffcb49 0 5px,transparent 5px 8px);margin-right:8px}
+body.summary h1{font-size:clamp(48px,6.8vw,102px)}
+footer{background:#0b182bd6;padding:9px 16px;border-radius:8px;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}
+#touch,[hidden]{display:none!important}
+header,#touch{z-index:2}
+#speed{position:absolute;bottom:7%;right:4%;background:#101e2dd9;padding:10px 16px;border-radius:6px;color:#ffcf53;font:italic 900 23px system-ui;pointer-events:none}
+body:not(.riding) #speed{display:none}
+@media(pointer:coarse),(max-width:700px){#speed{bottom:17%;font-size:16px}header button{font-size:11px;padding:8px 6px}}
+@media(max-width:380px){header{left:1%;right:1%}header button{padding:8px 4px}#stats{font-size:10px}}
+@media(pointer:coarse),(max-width:700px){
+footer{display:none}body.riding #touch{display:flex!important;bottom:max(12px,env(safe-area-inset-bottom));gap:6px}
+#touch button{width:20vw;max-width:100px;height:clamp(52px,10vh,72px);padding:0}
+#touch button:last-child{background:#ffcb49;color:#162434}
+#touch button.down{box-shadow:inset 0 0 0 3px white;transform:translateY(2px)}
+#toast{font-size:clamp(14px,4vw,23px)}
+header{gap:5px;top:max(10px,env(safe-area-inset-top))}
+#stats{padding:9px 6px}
+#touch button:nth-child(2){margin-right:auto}
+header{font-size:12px}button{padding:10px}
+p{max-width:80vw;font-size:14px}#panel{background:linear-gradient(90deg,#091827cb,transparent)}
+}
+@media(max-height:500px){h1{font-size:44px;margin:8px 0}p{margin:0 0 10px;max-width:40vw}#panel{padding-top:12%}}
+@media(max-width:700px){#result{gap:14px}#result strong{font-size:18px}#panel{background:linear-gradient(100deg,#061427e8,#06142764 76%)}small{font-size:10px;letter-spacing:.09em}}
+@media(max-height:600px){footer{display:none}body.summary h1{font-size:38px;margin:8px 0}#result{padding:6px 0;margin-bottom:9px}#result strong{font-size:16px}#route,#record{margin:0;padding:3px 0}#go,#next{padding:10px 15px;font-size:15px}#info{margin-bottom:9px;font-size:13px}#panel{padding:0 4%}#toast{top:21%}}
+@media(max-height:400px){body.summary h1 br{display:none}body.summary h1 b{margin-left:.22em}#result{gap:14px}#result span{font-size:9px}#record{font-size:11px}}
+#watch{font-size:13px;padding:9px 13px;margin-top:10px;background:#122134db}
+#review{position:absolute;z-index:3;left:50%;transform:translateX(-50%);width:min(94%,640px);bottom:4%;background:#0b192bf2;padding:12px 16px;border-radius:12px;border:1px solid #ffffff40}
+#review div{display:flex;align-items:center;gap:8px}
+#review button{font-size:13px;padding:8px 10px}
+#review input{width:100%;accent-color:#ffca4e;cursor:pointer;margin:8px 0;height:20px}
+#review #timeline{position:relative}
+#ticks{position:absolute;inset:0 8px;pointer-events:none}
+#ticks i{position:absolute;top:50%;margin-top:-11px;width:3px;height:6px;border-radius:2px;background:#ffca4e;box-shadow:0 1px 2px #000}
+#ticks .act{background:#ff705b}
+#ticks .gapThread{background:#9de5ca}
+#clearance{position:absolute;right:0;bottom:calc(100% + 6px);font-size:13px;font-variant-numeric:tabular-nums;padding:7px 10px 11px;background:#091625ee;border-radius:6px;overflow:hidden;color:var(--ink)}
+#clearance::after{content:"";position:absolute;bottom:0;left:0;height:4px;width:var(--room);background:var(--ink)}
+#target{position:absolute;pointer-events:none;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 2px #07101d);border:11px solid transparent;border-bottom:0;border-top:14px solid #ffcc47}
+#detail{position:absolute;pointer-events:none;top:max(68px,11%);left:3%;width:clamp(150px,25vw,290px);aspect-ratio:1.85;box-shadow:0 0 0 2px #ffcc47,0 5px 16px #0005}
+#detail span{position:absolute;left:-2px;bottom:100%;border-radius:4px 4px 0 0;color:#0a1727;background:#ffcc47;padding:4px 8px;font:900 10px system-ui;letter-spacing:.09em}
+@media(min-width:701px) and (min-height:550px){#detail{top:calc(4% + 80px)}}
+@media(max-height:500px){#detail{top:44px;left:2%;width:clamp(120px,22vw,178px)}#clearance{font-size:11px;padding:4px 8px 7px}}
+#caption{font-size:14px;flex:1}
+#stamp{font-size:12px;font-variant-numeric:tabular-nums}
+#done{margin-left:auto;color:#ffcb49}
+@media(max-width:540px){#review{padding:9px}#review button{font-size:12px;padding:8px 6px}#review div{gap:5px}#caption{font-size:12px}#result{gap:11px}}
+@media(max-height:500px){#watch{margin-top:4px;padding:5px 10px}#review{bottom:1%;padding:6px 10px}#review input{margin:0}#review button{padding:5px 9px}#route{font-size:12px}}
+html:not(.town) .townOnly,.town #panel,.town #stats,.town footer,.town #speed{display:none!important}
+.town header{justify-content:flex-end;gap:6px;top:20px;right:20px}
+.town button{background:#081826da;border:1px solid #ffffff46;font-weight:700;border-radius:6px}
+.town button:hover{background:#244052}
+#townTitle{position:absolute;inset:0;padding:6%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:linear-gradient(90deg,#07111eee,#090e19ae 28%,transparent 70%);pointer-events:none}
+#townTitle>*{pointer-events:auto}
+#townTitle h1{font-size:clamp(70px,9vw,144px);text-shadow:0 6px 0 #1c213450}
+#townTitle p{max-width:350px;font-size:16px}
+#startTown{background:#ffbd4a;color:#161e2b;padding:16px 32px;font:italic 900 18px system-ui;border:0}
+#startTown:disabled{opacity:.7}
+#townTitle a{color:#eee;font-size:13px;text-decoration:none;display:inline-block;padding:13px 0;margin-right:18px}
+#townTitle a:hover{color:#ffcb49}
+#townKeys{position:absolute;left:6%;right:4%;bottom:4%;color:white;font-size:clamp(11px,1.15vw,14px);line-height:1.8;text-shadow:0 1px 3px black}
+#townHud{position:absolute;inset:0;pointer-events:none}
+#radar{position:absolute;top:22px;left:22px;pointer-events:auto;cursor:pointer;width:150px;height:150px;border:2px solid #ffffff80;border-radius:50%;box-shadow:0 6px 25px #0004}
+#townHud.full{z-index:4;background:#051320aa;pointer-events:auto}
+#townHud.full #radar{inset:0;margin:auto;width:min(88vw,82vh);height:min(88vw,82vh);border-radius:18px}
+#district{position:absolute;top:181px;left:12px;width:170px;text-align:center;text-shadow:0 1px 5px black;font-size:14px}
+.full #district{display:none}
+#mileage{position:absolute;bottom:18px;left:22px;background:#0a1425c7;padding:9px 15px;border-radius:5px;font-size:14px;font-variant-numeric:tabular-nums}
+#event{position:absolute;top:19%;left:50%;transform:translateX(-50%);text-shadow:0 2px 5px black;font:900 italic 22px system-ui;color:#ffcf72;white-space:nowrap}
+#townHud.full #event{top:2%;font-size:14px;color:white}
+.town #touch{z-index:2}
+.town #touch [data-key=w]::after{content:'↑ Full';display:block;font-size:11px}
+.town #touch [data-key=w].fullGas{background:#ff7038}
+.town #touch [data-key=w].fullGas::after{content:'Full'}
+@media(pointer:coarse),(max-width:720px){
+  #townKeys{display:none}
+  #radar{width:100px;height:100px;left:10px;top:10px}
+  #district{top:114px;left:0;width:120px;font-size:11px}
+  #mileage{bottom:max(17%,88px);left:8px;font-size:11px;padding:6px}
+  .town header{right:7px;top:8px}
+  #townTitle p{font-size:14px;max-width:82vw}
+  #townTitle{background:linear-gradient(90deg,#07111edc,#07111e33)}
+  #event{top:24%;font-size:15px}
+}
+@media(max-height:530px){
+  #townTitle h1{font-size:48px}
+  #townTitle h1 br{display:none}
+  #townTitle h1 b{margin-left:.2em}
+  #townTitle p{font-size:13px;max-width:44vw}
+  #townTitle a{padding:7px 0}
+  #startTown{padding:10px 24px}
+  #townKeys{display:none}
+}
+</style>
+<link rel="stylesheet" href="./highway.css">
+<canvas></canvas>
+<main id="run">
+ <div id="shade"></div>
+ <div id="hwyBrand"><svg viewBox="0 0 48 54" width="42" aria-label="NH 48"><path d="M2 2H46V35L24 52 2 35Z" fill="currentColor"/><g fill="#0b161d" text-anchor="middle" font-family="Arial" font-weight="900"><text x="24" y="16" font-size="14">NH</text><text x="24" y="36" font-size="22">48</text></g></svg><div><span id="section">ENDLESS HIGHWAY</span><strong id="distance">Western Ghats</strong></div></div>
+ <div id="runMenu">
+  <div id="logo" role="img" aria-label="Gully Rush">
+   <svg viewBox="0 0 398 195" fill="currentColor">
+    <g transform="translate(45,3) skewX(-13)">
+     <path d="M11 0H66V20H24V66H43V50H32V34H66V76L56 86H0V11Z M73 0H97V66H115V0H139V75L128 86H84L73 75Z M146 0H170V66H203V86H146Z M209 0H233V66H266V86H209Z M247 0H274L290 32 305 0H332L302 54V86H278V54Z"/>
+     <g fill="#ffbc28" transform="translate(0,93)">
+      <path fill-rule="evenodd" d="M0 0H65L76 11V43L64 55 78 94H49L38 59H27V94H0Z M27 21V38H49V21Z M84 0H111V72H131V0H158V82L146 94H96L84 82Z M177 0H238V22H193V35H228L239 46V82L227 94H166V72H212V58H178L166 46V11Z M247 0H274V35H299V0H326V94H299V58H274V94H247Z"/>
+      <path d="M333 0H342V94H333Z M349 0H353V94H349Z" opacity=".55"/>
+     </g>
+    </g>
+   </svg>
+  </div>
+  <div id="runResult" hidden>
+   <div id="reason"></div><h1 id="headline"></h1>
+   <div id="figures"><div>Score<strong id="total"></strong></div><div>Distance<strong id="lengthRun"></strong></div><div>Close passes<strong id="passes"></strong></div></div>
+  </div>
+  <div id="bestRun"><svg viewBox="0 0 24 24"><path d="M6 3h12v5c0 10-12 10-12 0zM6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 16v5M7 21h10"/></svg> BEST <em id="recordRun">0</em></div>
+  <div id="rideActions"><button id="rideOut" disabled><span>Loading road</span><svg viewBox="0 0 24 24"><path d="M3 4l8 8-8 8M13 4l8 8-8 8"/></svg></button><button id="shuffle" title="Generate a new highway" aria-label="New road"><svg viewBox="0 0 24 24"><path d="M3 6h2c5 0 8 12 13 12h3m-4-4 4 4-4 4M3 18h2c2 0 4-2 6-5m3-5c1-1 2-2 4-2h3m-4-4 4 4-4 4"/></svg></button></div>
+  <a href="?mode=town" id="townLink">Explore Navapur <span>↗</span></a>
+  <section id="crew" aria-label="Ride with friends">
+   <div id="crewHead">RIDE WITH FRIENDS</div>
+   <div id="myCode">Your road code <strong id="roadCode">·····</strong><button id="copyCode" type="button">Copy</button></div>
+   <form id="joinForm"><input id="joinCode" maxlength="5" placeholder="CODE" autocomplete="off" spellcheck="false" aria-label="Friend's road code"><input id="riderName" maxlength="14" placeholder="Your name" autocomplete="nickname" aria-label="Your name"><button>Join</button></form>
+   <div id="crewStatus" aria-live="polite"></div>
+   <button id="leaveRoad" type="button" hidden>Leave road</button>
+  </section>
+ </div>
+ <div id="roster" hidden aria-label="Riders on this road"></div>
+ <nav id="options" aria-label="Ride options">
+  <button id="cameraMode" title="Switch camera (C)" aria-label="Switch camera"><svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></svg><span>Rider</span></button>
+  <button id="audioMode" title="Toggle sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path id="soundWaves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+  <button id="stopRun" title="Pause (P)" aria-label="Pause" hidden><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 4v16M16 4v16"/></svg></button>
+ </nav>
+ <div id="bindings"><span><kbd>W</kbd> Gas</span><span><kbd>A</kbd><kbd>D</kbd> Steer</span><span><kbd>S</kbd> Brake</span><span><kbd>Space</kbd> Drift</span><span><kbd>Shift</kbd> Full throttle</span><span><kbd>H</kbd> Horn</span><span><kbd>C</kbd> Camera</span></div>
+ <div id="runHud" hidden>
+  <div id="points"><span id="value">0</span><div id="combo"></div></div>
+  <canvas id="ahead" width="280" height="310" aria-label="Road ahead"></canvas><div id="advisory"></div>
+  <div id="moment"></div>
+  <div id="velocity"><strong></strong> km/h</div>
+  <div id="mobile"><div><button data-move="a">◀</button><button data-move="d">▶</button><button data-move="h">Horn</button></div><div><button data-move=" ">Drift</button><button data-move="s">Brake</button><button data-move="w">Gas</button></div></div>
+ </div>
+ <div id="impact" hidden></div>
+</main>
+<section id="townTitle" class="townOnly">
+<small>FREE RIDE &nbsp; / &nbsp; NAVAPUR</small>
+<h1>Gully<br><b>Rush</b></h1>
+<p id="townText">Start in the old market. Head west for the sea or ride east under the railway.</p>
+<button id="startTown" disabled>Opening town…</button>
+<div><a id="townMap" href="#" hidden>Town map</a> <a id="recover" href="#" hidden>Move to clear road</a> <a href="?">Highway ↗</a> <a href="?s=market_road">Short courses ↗</a></div>
+<div id="townKeys">W / ↑ &nbsp; Gas &emsp; Shift + W &nbsp; Full throttle &emsp; A D / ← → &nbsp; Steer &emsp; S / ↓ &nbsp; Brake · Hold to back up &emsp; H &nbsp; Horn &emsp; C &nbsp; Camera &emsp; M &nbsp; Map &emsp; P &nbsp; Pause</div>
+</section>
+<div id="townHud" class="townOnly" hidden>
+<canvas id="radar" width="440" height="440" aria-label="Open or close town map"></canvas>
+<div id="district"></div><div id="mileage"></div><div id="event"></div>
+</div>
+<header><span id="stats">MARKET ROAD</span><button id="view" hidden>Rider</button><button id="sound">Sound on</button><button id="pause" hidden>Pause</button></header>
+<output id="speed" hidden></output>
+<div id="toast"></div>
+<section id="panel">
+<small>01 &nbsp; / &nbsp; MARKET ROAD &nbsp; • &nbsp; 400 M</small>
+<h1>Gully<br><b>Rush</b></h1>
+<p id="info">Slip between the cars before the gap closes. Watch the left car as it approaches the parked auto.</p>
+<div id="result" hidden></div>
+<div id="actions"><button id="go" disabled>Loading road…</button> <button id="next" hidden>New traffic</button></div>
+<button id="watch" hidden>↺ Review ride</button>
+<div id="record"></div>
+<nav id="route" aria-label="Other rides"></nav>
+</section>
+<div id="detail" hidden><span id="detailLabel"></span></div>
+<div id="target" hidden></div>
+<section id="review" hidden aria-label="Ride replay">
+<output id="clearance" hidden></output>
+<div><span id="caption"></span><b id="stamp"></b></div>
+<div id="timeline"><input id="seek" type="range" min="0" step="1" aria-label="Replay frame"><span id="ticks"></span></div>
+<div><button id="toggle">Pause</button><button id="rate">½×</button><button id="earlier" aria-label="Previous event">‹</button><button id="later" aria-label="Next event">›</button><button id="done">Results</button></div>
+</section>
+<footer>W / ↑ &nbsp; Accelerate &emsp; A D / ← → &nbsp; Steer &emsp; S / ↓ &nbsp; Brake &emsp; P &nbsp; Pause &emsp; R &nbsp; Retry</footer>
+<div id="touch"><button data-key="a">◀</button><button data-key="d">▶</button><button data-key="s">Brake</button><button data-key="w">Gas</button></div>
+<script type="importmap">
+{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/"}}
+</script>
+<script type="module" src="./main.js"></script>
+</html>
